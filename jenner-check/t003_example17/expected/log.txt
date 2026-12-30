@@ -1,0 +1,79 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          options nodate nonumber;
+5
+6          Proc format;
+7          	Value groupf	0 = "CONTROL"
+8          					1 = "TREATMENT";
+9          run;
+NOTE: Format GROUPF has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+10
+11         data example17;
+12         	input id name $25.;
+13         	group = ranuni(0);	* Seed is 0. Therefore, every time the program is run, we get a different
+14                 				  randomization;
+15         datalines;
+26         ;
+
+NOTE: The data set WORK.EXAMPLE17 has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27         proc rank data= example17 groups = 2 out = new;
+28         	var group;
+29         run;
+
+NOTE: There were 10 observations read from the data set WORK.EXAMPLE17.
+NOTE: The data set WORK.NEW has 10 observations and 3 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         proc print data = new;	* Run up to this point and see what output you get;
+32         run;
+
+NOTE: There were 10 observations read from the data set WORK.NEW.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         		* It allocates equal number of participants to each group.
+34         		* Suppose you add an 11th person, there will be unequal number of participants
+35         		  in groups;
+36
+37         proc sort data=new;
+38         	by name;
+39         run;
+NOTE: There were 10 observations read from the data set WORK.NEW.
+NOTE: The data set WORK.NEW has 10 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         proc print data=new;
+42         title 'Random allocation of subjects to TREATMENT or CONTROL
+43                group';
+44         var id name group;
+45         format group groupf.;
+46         run;
+
+NOTE: There were 10 observations read from the data set WORK.NEW.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

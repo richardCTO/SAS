@@ -1,0 +1,42 @@
+                                       Tabulation of data from EXAMPLE1 data set
+
+                Obs    name        id     gender    height    weight    center    drug       changescore
+
+                 1     John        123    male        59        155        1      placebo         17
+                 2     Wallis      221    female      52        101        1      drug            23
+                 3     Peterson    323    male        65        210        2      placebo         14
+                 4     Wu          105    female      55        120        2      placebo          6
+                 5     Sanders     143    male        60        175        2      drug             9
+
+
+                                            Output from the Procedure MEANS
+
+                                                  The MEANS Procedure
+
+     Variable       Label                        N            Mean         Std Dev         Minimum         Maximum
+     -------------------------------------------------------------------------------------------------------------
+     height         Height of the participant    5           58.20            4.97           52.00           65.00
+     weight         Weight of the participant    5          152.20           43.38          101.00          210.00
+     changescore    change score                 5           13.80            6.69            6.00           23.00
+     -------------------------------------------------------------------------------------------------------------
+
+
+                                  Frequency distribution of the categorical variables
+
+                                                   The FREQ Procedure
+
+                                               Treatment: Drug or Placebo
+
+                                                                  Cumulative    Cumulative
+                              drug       Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              drug              2       40.00             2        40.00
+                              placebo           3       60.00             5       100.00
+
+                                                  Study center number
+
+                                                                 Cumulative    Cumulative
+                              center    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   1           2       40.00             2        40.00
+                                   2           3       60.00             5       100.00

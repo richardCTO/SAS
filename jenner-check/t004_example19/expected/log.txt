@@ -1,0 +1,369 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data example19;
+5          input id section GPA;
+6          datalines;
+32         ;
+33         run;
+
+NOTE: The data set WORK.EXAMPLE19 has 25 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34         *********************************************************************************;
+35         * The following three SAS statements create a data set called TEMPP by taking
+36         only those records from the original data set EXAMPLE19 that belong to
+37         Section 1 because of IF statement, IF SECTION = 1;
+38
+39         data tempp;
+40         	set example19;
+41         if section=1;
+42         *********************************************************************************;
+43         *The following segment creates a SAS data set by name S1_GPA2_5 for SECTION 1.
+44          S1_GPA2_5 contains the 2 randomly selected records for GPA = 2.5 from Section 1;
+45         *********************************************************************************;
+46         data temp1;
+
+NOTE: There were 25 observations read from the data set WORK.EXAMPLE19.
+NOTE: The data set WORK.TEMPP has 16 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47         	set tempp;
+48
+49         if gpa=2.5;
+50         	x = ranuni(0);
+51         output;
+52
+53         *	TEMP1 contains only those records from TEMPP that have a value of 2.5 for GPA.
+54
+55          	Each of these records is now assigned a random number stored in the variable X
+56         	generated using RANUNI.
+57
+58         	Note that the OUTPUT statement is responsible for retaining each record as it
+59         	is read. To understand this, run the program without using the OUTPUT statement
+60         	and again, using the OUTPUT statement to see the effect of OUTPUT;
+61
+62         proc sort data=temp1;
+
+NOTE: There were 16 observations read from the data set WORK.TEMPP.
+NOTE: The data set WORK.TEMP1 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63         	by x;
+64         run;
+NOTE: There were 3 observations read from the data set WORK.TEMP1.
+NOTE: The data set WORK.TEMP1 has 3 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66         data S1_GPA2_5;
+67         	set temp1 (obs=2);
+68         run;
+
+NOTE: There were 2 observations read from the data set WORK.TEMP1.
+NOTE: The data set WORK.S1_GPA2_5 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69         *	Data set S1_GPA2_5 contains only 2 records that were randomly selected from TEMP1.
+70         	NOTE the use of OBS=2 in the SET statement.
+71         		Summary of what the program has done so far:
+72         1.	Created TEMPP that has only those records that belong to Section 1.
+73         2.	TEMP1 contains only those records from TEMPP that have GPA=2.5 and each record in TEMP1
+74         	has been assigned a random number.
+75         3.	Date set, S1_GPA2_5,has now 2 records that were randomly selected from TEMP1.
+76
+77         Thus, we have the data set called S1_GPA2_5 that has 2 randomly selected records with GPA=2.5
+78         from Section 1;
+79         **************************************************************************;
+80         *	Note:
+81         	We do exactly same as above for 2 other levels of GPA for SECTION 1.
+82         	Then, repeat it for SECTION 2.
+83         *************************************************************************;
+84         *	The following segment is for GPA = 3.5 and create a SAS data set called S1_GPA3_5.;
+85         data temp2;
+86         	set tempp;
+87         		if gpa=3.5;
+88         		x = ranuni(0);
+89         	output;
+90
+91         proc sort data=temp2;
+
+NOTE: There were 16 observations read from the data set WORK.TEMPP.
+NOTE: The data set WORK.TEMP2 has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92         	by x;
+93         run;
+NOTE: There were 4 observations read from the data set WORK.TEMP2.
+NOTE: The data set WORK.TEMP2 has 4 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         data S1_GPA3_5;
+96         	set temp2 (obs=3);
+97         run;
+
+NOTE: There were 3 observations read from the data set WORK.TEMP2.
+NOTE: The data set WORK.S1_GPA3_5 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98         		*Similarly, the above 11 SAS statements create a data setccalled S1_GPA3_5
+99         		that has 3 randomly selected records with GPA=3.5 from Section 1;
+100        ***********************************************************;
+101        *	The following segment is for GPA > 3.5 and create a SAS data set called S1_GPA_GT3_5;
+102        data temp3;
+103        	set tempp;
+104        if gpa gt 3.5;
+105        	x = ranuni(0);
+106        	output;
+107
+108        proc sort data=temp3;
+
+NOTE: There were 16 observations read from the data set WORK.TEMPP.
+NOTE: The data set WORK.TEMP3 has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109        	by x;
+110        run;
+NOTE: There were 9 observations read from the data set WORK.TEMP3.
+NOTE: The data set WORK.TEMP3 has 9 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111
+112        data S1_GPA_GT3_5;
+113        	set temp3 (obs=5);
+114        run;
+
+NOTE: There were 5 observations read from the data set WORK.TEMP3.
+NOTE: The data set WORK.S1_GPA_GT3_5 has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115        	* Similarly the above 11 SAS statements create a data set called S1_GPA_GT3_5
+116        	that has 5 randomly selected records with GPA > 3.5 from Section 1;
+117        **************************************************************;
+118        *	The following three SAS statements create a data set called FOR_SECTION1
+119        	that has 10 records (2 from S1_GPA2_5, 3 from S1_GPA3_5 and 5 from S1_GPA_GT3_5)
+120        	for Section 1;
+121
+122        data FOR_SECTION1;
+123        	set s1_gpa2_5 s1_gpa3_5 s1_gpa_gt3_5;
+124        run;
+
+NOTE: There were 2 observations read from the data set WORK.S1_GPA2_5.
+NOTE: There were 3 observations read from the data set WORK.S1_GPA3_5.
+NOTE: There were 5 observations read from the data set WORK.S1_GPA_GT3_5.
+NOTE: The data set WORK.FOR_SECTION1 has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+125        ****************************************************************;
+126
+127        *	PROGRAM FOR SECTION 2
+128        ****************************************************************;
+129        data tempp;
+130        	set example19;
+131        if section=2;		* Creates a dataset for SECTION 2;
+132        *****************************************************************;
+133        	* The following segment is for GPA = 2.5;
+134        data temp1;
+
+NOTE: There were 25 observations read from the data set WORK.EXAMPLE19.
+NOTE: The data set WORK.TEMPP has 9 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+135        	set tempp;
+136        if gpa=2.5;
+137        	x = ranuni(0);
+138        	output;
+139
+140        proc sort data=temp1;
+
+NOTE: There were 9 observations read from the data set WORK.TEMPP.
+NOTE: The data set WORK.TEMP1 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+141        	by x;
+142        run;
+NOTE: There were 2 observations read from the data set WORK.TEMP1.
+NOTE: The data set WORK.TEMP1 has 2 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143
+144        data s2_gpa2_5;
+145        	set temp1 (obs=2);
+146        run;
+
+NOTE: There were 2 observations read from the data set WORK.TEMP1.
+NOTE: The data set WORK.S2_GPA2_5 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+147        *********************************************;
+148        * The following segment is for GPA = 3.5;
+149        data temp2;
+150        	set tempp;
+151        if gpa=3.5;
+152        	x = ranuni(0);
+153        	output;
+154
+155        proc sort data=temp2;
+
+NOTE: There were 9 observations read from the data set WORK.TEMPP.
+NOTE: The data set WORK.TEMP2 has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156        	by x;
+157        run;
+NOTE: There were 4 observations read from the data set WORK.TEMP2.
+NOTE: The data set WORK.TEMP2 has 4 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158
+159        data s2_gpa3_5;
+160        	set temp2 (obs=3);
+161        run;
+
+NOTE: There were 3 observations read from the data set WORK.TEMP2.
+NOTE: The data set WORK.S2_GPA3_5 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+162        *********************************************;
+163        * The following segment is for GPA > 3.5;
+164        data temp3;
+165        	set tempp;
+166        if gpa gt 3.5;
+167        	x = ranuni(0);
+168        	output;
+169
+170        proc sort data=temp3;
+
+NOTE: There were 9 observations read from the data set WORK.TEMPP.
+NOTE: The data set WORK.TEMP3 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+171        	by x;
+172        run;
+NOTE: There were 3 observations read from the data set WORK.TEMP3.
+NOTE: The data set WORK.TEMP3 has 3 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+173
+174        data s2_gpa_gt3_5;
+175        	set temp3 (obs=5);
+176        run;
+
+NOTE: There were 3 observations read from the data set WORK.TEMP3.
+NOTE: The data set WORK.S2_GPA_GT3_5 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+177        **************************************************************;
+178        data for_section2;
+179        		* This creates one datafile for SECTION 2 with
+180                randomly chosen records for all 3 levels of of GPA;
+181        	set s2_gpa2_5 s2_gpa3_5 s2_gpa_gt3_5;
+182        run;
+
+NOTE: There were 2 observations read from the data set WORK.S2_GPA2_5.
+NOTE: There were 3 observations read from the data set WORK.S2_GPA3_5.
+NOTE: There were 3 observations read from the data set WORK.S2_GPA_GT3_5.
+NOTE: The data set WORK.FOR_SECTION2 has 8 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+183        ****************************************************************;
+184        *	The following SAS statements create a data set called FINAL.SAS7BDAT
+185        	that has a total of 20 records (10 records for Section 1 and 10 records
+186        	for Section 2).;
+187        data final;
+188        	set for_section1 for_section2;
+189        run;
+
+NOTE: There were 10 observations read from the data set WORK.FOR_SECTION1.
+NOTE: There were 8 observations read from the data set WORK.FOR_SECTION2.
+NOTE: The data set WORK.FINAL has 18 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+190        ***************************************************************;
+191        proc print data=final;
+192        	title 'Tabulation of randomy selected records';
+193        	title2 'For each of the 3 levels of GPA';
+194        	title3 'For Sections 1 and 2';
+195        run;
+
+NOTE: There were 18 observations read from the data set WORK.FINAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+196        **************************************************************;

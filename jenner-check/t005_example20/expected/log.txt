@@ -1,0 +1,141 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          ********************************************************************************;
+5          * This is an example in which we create two categorical variables (DUMMY variables)
+6            for each condition. That is the reason we need DO - - - -END statements.
+7                           EXAMPLE20.SAS;
+8          ***********************************************************************************;
+9          options ps=55 ls=64 nodate nonumber;
+NOTE: Option PS changed to 55.
+NOTE: Option LS changed to 64.
+10
+11         proc format;
+12         	value yesnof	1 = "Yes"
+13         					0 = "No";
+14
+15         	value exptypef	1 = "Not Exposed"
+16         					2 = "Previously exposed"
+17         					3 = "Currently exposed";
+18         ******************************************************************
+19         	An example of the use of IF-THEN/ELSE and DO-END statements
+20         	to create two DUMMY variables for a variable that has 3 levels
+21         ******************************************************************;
+22         data example20;
+NOTE: Format YESNOF has been output.
+NOTE: Format EXPTYPEF has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23         input id exp_type @@;	* Note the use of @@ symbol;
+24         label
+25         	exp_type = "Type of Exposure"
+26         	prev_exp = "Previously exposed?"
+27         	cur_exp = "Curently exposed?";
+28         *****************************************************************************;
+29         *	EXP_TYPE is the ORIGINAL variable that has 3 levels.
+30
+31         	We want to create two dummy variables (named PREV_EXP and CUR_EXP)
+32         	based on the values of EXP_TYPE
+33         	(PREV_EXP = Previously exposed and CUR_EXP = Currently exposed)
+34
+35         	CUR_EXP = 1			if a subject has EXP_TYPE = 3, otherwise CUR_EXP = 0
+36
+37         	PREV_EXP = 1		if a subject has EXP_TYPE = 2, otherwise PREV_EXP = 0
+38
+39         	CUR_EXP = 0 		if a subject has EXP_TYPE = 1
+40         	and PREV_EXP = 0
+41
+42         	CUR_EXP = . 		if a subject has EXP_TYPE = .
+43         	and PREV_EXP = .
+44         *****************************************************************************;
+45         format	exp_type exptypef. prev_exp cur_exp yesnof.;
+46
+47         if exp_type =. then do;
+48                              	cur_exp=.;
+49                              	prev_exp=.;
+50                             end;
+51            else if exp_type = 2 then do;
+52                          		cur_exp=0;
+53                              	prev_exp=1;
+54                                      end;
+55                    else if exp_type = 3 then do;
+56                              	cur_exp=1;
+57                              	prev_exp=0;
+58                                              end;
+59                            else do;
+60                                 cur_exp=0;
+61                                 prev_exp=0;
+62                                 end;
+63         datalines;
+65         ;
+
+NOTE: The data set WORK.EXAMPLE20 has 30 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66         ****************************************************************;
+67         proc print data=example20;
+68         	title 'Tabulation of the data from EXAMPLE20 data set';
+69         run;
+
+NOTE: There were 30 observations read from the data set WORK.EXAMPLE20.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70
+71         proc freq data=example20;
+72         	title 'Frequency Tabulation from EXAMPLE20 data set';
+73         	tables exp_type prev_exp cur_exp;
+74         run;
+NOTE: There were 30 observations read from the data set WORK.EXAMPLE20.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         proc freq data=example20;
+77         title 'Frequency Tabulation from EXAMPLE20 based on WHERE
+78          statement';
+79         	tables exp_type;
+80         	where (exp_type=2 or exp_type=3);
+81         run;
+NOTE: There were 16 observations read from the data set WORK.EXAMPLE20.
+      WHERE exp_type in (2, 3);
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82         ***************************************************************;
+83         data dataset1;
+84         	set example20;
+85         	if (exp_type = 2 or exp_type= 3);
+86
+87         proc freq data= dataset1;
+
+NOTE: There were 30 observations read from the data set WORK.EXAMPLE20.
+NOTE: The data set WORK.DATASET1 has 16 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88         	title 'Frequency Tabulation from DATASET1 data set';
+89         	title2 'created based on SUBSETTING IF statement';
+90         	tables exp_type;
+91         run;
+NOTE: There were 16 observations read from the data set WORK.DATASET1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

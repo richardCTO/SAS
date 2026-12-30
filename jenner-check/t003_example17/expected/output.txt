@@ -1,0 +1,31 @@
+                                                   The Jenner System
+
+                                         Obs    id    name                group
+
+                                           1     1    John, Smith           1
+                                           2     2    Amy, Burns            0
+                                           3     3    Kimberly, Clark       1
+                                           4     4    Eugene, Johns         1
+                                           5     5    Ana, Tran             0
+                                           6     6    Paula, Wolfgang       1
+                                           7     7    Rupert, Murdock       0
+                                           8     8    Issac, Newton         1
+                                           9     9    Jones, Patricia       0
+                                          10    10    George, Confused      0
+
+
+                           Random allocation of subjects to TREATMENT or CONTROL       group
+
+                                       Obs    id    name                    group
+
+                                         1     2    Amy, Burns            CONTROL
+                                         2     5    Ana, Tran             CONTROL
+                                         3     4    Eugene, Johns       TREATMENT
+                                         4    10    George, Confused      CONTROL
+                                         5     8    Issac, Newton       TREATMENT
+                                         6     1    John, Smith         TREATMENT
+                                         7     9    Jones, Patricia       CONTROL
+                                         8     3    Kimberly, Clark     TREATMENT
+                                         9     6    Paula, Wolfgang     TREATMENT
+                                        10     7    Rupert, Murdock       CONTROL
+

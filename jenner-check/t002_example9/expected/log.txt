@@ -1,0 +1,47 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          ***********************************************************************
+5          Example 9:	Use of @@ to read multiple observations that are on the same line.
+6
+7          1. Sometimes multiple observations are placed on the same data line.
+8          2. For example, in this data set there are only 5 variables but on each line you see more than 5 pieces of data.
+9          3. In order to make SAS understand that there are multiple observations on the same line and to make it
+10            allocate first 5 pieces of data as one record, the next 5 pieces of data as the second record and so on,
+11            we use two @ symbols as @@ at the end of the INPUT statement.
+12         4. There are five variable in the INPUT statement. The symbol @@ allows SAS to read the following data
+13         5. Note that there are 4 records per child, and there are 10 children. There should be a total of 40 records.
+14
+15         6. Note:	If you run the program without @@ symbol, then, the program reads the first 5 pieces
+16         			of data as one record, and ignores the rest of the data.
+17
+18         			Please note that the program does not give you any error.
+19         7. Name of the program is EXAMPLE9.SAS
+20         *******************************************************************;
+21         data example9;
+22         input number child age distance gender @@;
+23         datalines;
+25         ;
+26         run;
+
+NOTE: The data set WORK.EXAMPLE9 has 40 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27         ***************************************************************;
+28         proc print data=example9;
+29         	title "Use of @@ to read the data set that has multiple";
+30         	title2 "observations placed on the same line";
+31         run;
+
+NOTE: There were 40 observations read from the data set WORK.EXAMPLE9.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32         ***************************************************************;
+33

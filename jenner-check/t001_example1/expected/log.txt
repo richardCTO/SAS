@@ -1,0 +1,115 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *Example 1: Reading Data values separated by spaces (no missing values);
+5
+6          options nodate nonumber;
+7
+8
+9          	*OPTIONS is a SAS key word. NODATE and NONUMBER in OPTIONS statement are to
+10         	avoid printing dates and page numbers on the output;
+11
+12         data example1;			*EXAMPLE1.SAS (example of LIST input);
+13
+14         input name $ id $ gender $ height weight center drug $ changescore;
+15         *********************************************************************************************
+16         *Two restrictions are placed:
+17         First, variable values must be separated by one or more blanks.
+18         Second, there must be as many values in each line of data as there are variable names in the
+19         INPUT statement.
+20
+21         As an example: John 123 male 59 155 1 placebo 17
+22         Note that each data value is separated by at least one blank space and there are altogether
+23         8 pieces of data on each line, matching 8 variables listed in the INPUT statement.;
+24         *******************************************************************************************;
+25         label
+26         	height = "Height of the participant"
+27         	weight = "Weight of the participant"
+28         	center = "Study center number"
+29         	drug = "Treatment: Drug or Placebo"
+30         	changescore = "change score";
+31         ******************************************************************************************************
+32         *LABEL statement:	Each label can have up to 256 characters. It goes right after the INPUT statement.
+33         	Note that LABEL statement begins with the key word LABEL, followed by the variable name and its
+34         	description enclosed in single or double quotes. Also note that the semicolon goes at the end of
+35         	the last variable with its description.;
+36         *****************************************************************************************************;
+37         datalines;
+43         ;
+
+NOTE: The data set WORK.EXAMPLE1 has 5 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44         proc print data=example1;
+45         	title 'Tabulation of data from EXAMPLE1 data set';
+46         *************************************************************************************************;
+47         *		TITLE statement begins with the key word TITLE followed by at least one blank space and
+48         		the text for the title enclosed again in either single or double quotes.
+49         		There can be as many TITLE statements in any SAS program as one needs.
+50         		It is a good practice to have TITLE s for each SAS PROCEDURE.
+51         		For the second title, the syntax is, for example: title2 �Whatever the text you want to put here�;
+52         *		For the third title, the syntax is, for example: Title3 �Whatever the text you want to put here�;
+53         *		and so on;
+54         *********************************************************************************************;
+55         run;
+
+NOTE: There were 5 observations read from the data set WORK.EXAMPLE1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         proc means data=example1 maxdec=2;
+58         	var height weight changescore;
+59         	title 'Output from the Procedure MEANS';
+60         run;
+NOTE: There were 5 observations read from the data set WORK.EXAMPLE1.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         proc freq data=example1;
+63         	title Frequency distribution of the categorical variables;
+64         tables drug center;
+65         run;
+NOTE: There were 5 observations read from the data set WORK.EXAMPLE1.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67         * The following statements read only observations 2 through 4;
+68         data temp;
+69         	set example1 (firstobs=2 obs=4);
+70         Run;
+
+NOTE: There were 3 observations read from the data set WORK.EXAMPLE1.
+NOTE: The data set WORK.TEMP has 3 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         *********************************************************************************************
+73         SET is another SAS key word. The purpose of this is to create a temporary SAS data set using an existing SAS data set.
+74         That is, basically making a copy of an existing SAS data set and calling it by another name.
+75
+76         In here, we are using an existing SAS data set called EXAMPLE1 & making a copy of it and
+77         calling it TEMP. This way I am working with the copy of the original file and keeping the
+78         original data set intact.
+79
+80         Suppose we want to read the observations 2 through 4, then we use: FIRSTOBS=2 OBS=4; *as part of the SET statement as shown above.
+81
+82         Note that the SAS data set, TEMP, has only 3 observations proc print data=temp;
+83         ****************************************************************************************;
+84         title Tabulation of data from observation 2 through 4;
+85         run;

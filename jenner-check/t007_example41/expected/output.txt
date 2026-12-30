@@ -1,0 +1,39 @@
+                                                   The Jenner System            06:37 Wednesday, December 30, 2026     1
+
+                                                professor_    funding_    mem_
+                                         Obs        id         agency      num
+
+                                           1         1          NIH         1
+                                           2         1          ACS         2
+                                           3         1          HRSA        4
+                                           4         2          NIH         1
+                                           5         2          NSF         3
+                                           6         2          HRSA        4
+                                           7         3          ACS         2
+                                           8         3          NSF         3
+                                           9         3          HRSA        4
+                                          10         4          NIH         1
+                                          11         4          ACS         2
+                                          12         4          NSF         3
+                                          13         4          HRSA        4
+                                          14         5          ACS         2
+                                          15         5          HRSA        4
+                                          16         6          NIH         1
+                                          17         6          ACS         2
+                                          18         6          NSF         3
+                                          19         6          HRSA        4
+
+
+                                   Tabulation of the Result- ONE RECORD PER PROFESSOR                                  2
+                                                                                06:37 Wednesday, December 30, 2026
+
+                                    professor_     fund_      fund_      fund_      fund_
+                             Obs        id        agency1    agency2    agency3    agency4
+
+                              1          1          NIH        ACS        .         HRSA
+                              2          2          NIH        .          NSF       HRSA
+                              3          3          .          ACS        NSF       HRSA
+                              4          4          NIH        ACS        NSF       HRSA
+                              5          5          .          ACS        .         HRSA
+                              6          6          NIH        ACS        NSF       HRSA
+

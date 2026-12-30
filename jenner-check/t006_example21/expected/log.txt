@@ -1,0 +1,72 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *************************************************************;
+5          * EXAMPLE21.SAS;
+6          data example21;
+7          	input id visit date mmddyy10.;
+8          	format date mmddyy10.;
+9          	datalines;
+26         ;
+
+NOTE: The data set WORK.EXAMPLE21 has 16 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27         ***********************************************************;
+28         *	Note that for each person there are 4 visit dates.
+29
+30         	For each person, we want to compute the number of days
+31         		between Visit 1 Date and Visit 2 Date
+32         		between Visit 2 Date and Visit 3 Date
+33         	between Visit 3 Date and Visit 4 Date
+34
+35         	Then, take the average of these numbers.
+36
+37         	I have shown the computation for one person above;
+38         **********************************************************;
+39         run;
+40
+41         data result;
+42         	n = 0;
+43         	 	*	The above line creates a variable n whose initial value is 0;
+44
+45         do until (last.id);
+46         	set example21;
+47         	by id date;
+48         	if first.id then firstday = date;
+49
+50         		*	This statement takes the first date for each ID and puts it in the
+51         			variable called FIRSTDAY;
+52         n + 1;
+53         end;
+54         		*	The 4 statements that are between DO UNTIL (LAST.ID) and END are
+55         			carried out for each person until the last record for each person
+56         			is processed;
+57
+58         if n > 1 then avgdays = (date - firstday)/(n - 1);
+59         drop n visit;
+60         ****************************************;
+61         proc print data=result;
+
+NOTE: There were 16 observations read from the data set WORK.EXAMPLE21.
+NOTE: The data set WORK.RESULT has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62         	title 'Tabulation of the results';
+63         	format date firstday mmddyy10.;
+64         run;
+
+NOTE: There were 4 observations read from the data set WORK.RESULT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65         ****************************************;

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_example17",
+  "source_file": "STA-4102/EXAMPLE17.sas",
+  "source_blob_sha": "cf1899e66a8c2d711e8ed1249c280ed311ad7381",
+  "source_commit": "e8baf460db7d1b88406a626597631a5fa08069fa",
+  "notes": "Script copied unmodified from the repo; its data is inline datalines. autoexec only caps rows."
+}

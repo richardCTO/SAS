@@ -1,0 +1,115 @@
+         Tabulation of the data from EXAMPLE20 data set
+
+                                           prev_    cur_
+        Obs    id    exp_type               exp     exp
+
+          1     1    Not Exposed            No      No
+          2     2    Not Exposed            No      No
+          3     3    Not Exposed            No      No
+          4     4    Not Exposed            No      No
+          5     5    Not Exposed            No      No
+          6     6    .                      .       .
+          7     7    Not Exposed            No      No
+          8     8    Not Exposed            No      No
+          9     9    Not Exposed            No      No
+         10    10    Not Exposed            No      No
+         11    11    Previously exposed     Yes     No
+         12    12    Previously exposed     Yes     No
+         13    13    Previously exposed     Yes     No
+         14    14    .                      .       .
+         15    15    Previously exposed     Yes     No
+         16    16    Previously exposed     Yes     No
+         17    17    .                      .       .
+         18    18    Previously exposed     Yes     No
+         19    19    Previously exposed     Yes     No
+         20    20    Previously exposed     Yes     No
+         21    21    Currently exposed      No      Yes
+         22    22    .                      .       .
+         23    23    .                      .       .
+         24    24    Currently exposed      No      Yes
+         25    25    Currently exposed      No      Yes
+         26    26    Currently exposed      No      Yes
+         27    27    Currently exposed      No      Yes
+         28    28    Currently exposed      No      Yes
+         29    29    Currently exposed      No      Yes
+         30    30    Currently exposed      No      Yes
+
+
+          Frequency Tabulation from EXAMPLE20 data set
+
+                       The FREQ Procedure
+
+                       Type of Exposure
+
+                                                  Cumulative
+   exp_type              Frequency     Percent     Frequency
+   ---------------------------------------------------------
+   Not Exposed                  9       36.00             9
+   Previously exposed           8       32.00            17
+   Currently exposed            8       32.00            25
+
+                                      Cumulative
+                exp_type                Percent
+                --------------------------------
+                Not Exposed              36.00
+                Previously exposed       68.00
+                Currently exposed       100.00
+
+                     Frequency Missing = 5
+
+                      Previously exposed?
+
+                                      Cumulative    Cumulative
+ prev_exp    Frequency     Percent     Frequency      Percent
+ -------------------------------------------------------------
+ No                17       68.00            17        68.00
+ Yes                8       32.00            25       100.00
+
+                     Frequency Missing = 5
+
+                       Curently exposed?
+
+                                      Cumulative    Cumulative
+  cur_exp    Frequency     Percent     Frequency      Percent
+  ------------------------------------------------------------
+  No               17       68.00            17        68.00
+  Yes               8       32.00            25       100.00
+
+                     Frequency Missing = 5
+
+  Frequency Tabulation from EXAMPLE20 based on WHERE statement
+
+                       The FREQ Procedure
+
+                       Type of Exposure
+
+                                                  Cumulative
+   exp_type              Frequency     Percent     Frequency
+   ---------------------------------------------------------
+   Previously exposed           8       50.00             8
+   Currently exposed            8       50.00            16
+
+                                      Cumulative
+                exp_type                Percent
+                --------------------------------
+                Previously exposed       50.00
+                Currently exposed       100.00
+
+          Frequency Tabulation from DATASET1 data set
+            created based on SUBSETTING IF statement
+
+                       The FREQ Procedure
+
+                       Type of Exposure
+
+                                                  Cumulative
+   exp_type              Frequency     Percent     Frequency
+   ---------------------------------------------------------
+   Previously exposed           8       50.00             8
+   Currently exposed            8       50.00            16
+
+                                      Cumulative
+                exp_type                Percent
+                --------------------------------
+                Previously exposed       50.00
+                Currently exposed       100.00
